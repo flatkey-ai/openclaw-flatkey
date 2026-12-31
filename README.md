@@ -107,6 +107,19 @@ For the models without levels, the model uses its own setting. Any other chat mo
 
 You pay for what you use, there is no monthly plan to buy. The prices are on [flatkey.ai/pricing](https://flatkey.ai/pricing).
 
+Six of the eleven text models cost less than on OpenRouter. In US dollars per 1M tokens, input / output, read on December 31, 2026:
+
+| Model | Flatkey | OpenRouter | Difference |
+| --- | ---: | ---: | ---: |
+| `gemini-4-neon` | 2.40 / 12.00 | 3.00 / 15.00 | 20% less |
+| `gemini-4-hydrogen` | 1.20 / 6.00 | 1.50 / 7.50 | 20% less |
+| `qwen4-max` | 1.20 / 3.60 | 1.425 / 4.275 | 15% less |
+| `qwen3.8-flash` | 0.12 / 0.376 | 0.15 / 0.47 | 20% less |
+| `glm-5.3-flashx` | 0.296 / 1.00 | 0.37 / 1.25 | 20% less |
+| `MiniMax-M4` | 0.64 / 2.48 | 0.80 / 3.10 | 20% less |
+
+The other five are not on this list: OpenRouter has sellers with lower prices for them, or its price was not clear. OpenRouter's prices are the ones on its model pages, without its fee for buying credits. The [live comparison](https://flatkey.ai/openrouter-alternative) shows today's prices.
+
 OpenClaw shows what text costs. It works that out from the prices of December 31, 2026 in this plugin, so take it as an estimate: the three DeepSeek models cost double from Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except on public holidays in China. What you really paid is under [Usage Logs](https://console.flatkey.ai/usage-logs/common) in the Flatkey console.
 
 ## If something fails
