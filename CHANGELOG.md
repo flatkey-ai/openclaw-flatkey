@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 - unreleased
+## 0.1.1 - 2026-12-31
 
 - After the install, Flatkey stands on the first page of OpenClaw's provider list, in the app and in `openclaw onboard`, with its icon.
 
