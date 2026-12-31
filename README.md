@@ -42,11 +42,16 @@ Then ask your agent for a picture, or for a change to one you attach.
 | Model | Shapes | Sizes |
 | --- | --- | --- |
 | `gemini-nano-banana-3` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K, 2K, 4K |
+| `gemini-3-pro-image` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K, 2K, 4K |
+| `gemini-3.1-flash-image` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K, 2K, 4K |
+| `gemini-3.1-flash-lite-image` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K |
 | `gpt-image-2.6-flare` | 1:1, 3:2, 2:3 | |
-| `gpt-image-2` | 1:1, 3:2, 2:3 | |
+| `gpt-image-2.6-sunburst` | 1:1, 3:2, 2:3 | |
 | `seedream-5-0-pro` | 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16 | 1K, 2K |
+| `seedream-5-0` | 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16 | 2K |
+| `grok-imagine-image-2.0` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K, 2K |
 
-Each takes up to 5 reference pictures. GPT Image also takes a quality (`low`, `medium`, `high`), a file format and up to 4 pictures at once.
+Each takes up to 5 reference pictures, Grok up to 3. GPT Image also takes a quality (`low`, `medium`, `high`), a file format and up to 4 pictures at once.
 
 ## Videos
 
@@ -57,13 +62,18 @@ openclaw config set agents.defaults.mediaModels.video.primary "flatkey/seedance-
 | Model | Resolutions | Seconds | Reference pictures | Reference videos |
 | --- | --- | --- | ---: | ---: |
 | `seedance-2.5` | 480p, 720p, 1080p | 4 to 30 | 30 | 10 |
+| `seedance-2.5-flash` | 480p, 720p | 4 to 30 | 30 | 10 |
 | `seedance-2.0` | 480p, 720p, 1080p, 4k | 4 to 15 | 9 | 3 |
+| `seedance-2.0-fast` | 480p, 720p | 4 to 15 | 9 | 3 |
 | `seedance-2.0-mini` | 480p, 720p | 4 to 15 | 9 | 3 |
 | `kling-4.0` | 720p, 1080p | 3 to 30 | 0 | 0 |
+| `kling-4.0-flash` | 720p, 1080p | 3 to 30 | 0 | 0 |
 | `kling-4.5-preview` | 480p, 1080p | 3 to 45 | 0 | 0 |
 | `wan3.0-video` | 480p, 720p, 1080p | 2 to 30 | 10 | 5 |
+| `wan3.0-video-prime` | 480p, 720p, 1080p | 2 to 30 | 10 | 5 |
 | `happywan` | 480p, 720p, 1080p | 2 to 45 | 50 | 10 |
 | `MiniMax-H3` | 768P, 2K | 4 to 15 | 9 | 3 |
+| `grok-imagine-video-1.5` | 480p, 720p, 1080p | 1 to 15 | 14 | 0 |
 
 OpenClaw itself sends at most 9 pictures or 4 videos with one request. All models also start from a picture: a single picture becomes the first frame. Kling chooses its own shape and sound.
 

@@ -46,12 +46,12 @@ test('Nano Banana gets the shape, the size and its references inline', async () 
 })
 
 test('GPT Image gets its options, and references as a form', async () => {
-  await image({ model: 'gpt-image-2', count: 2, size: '1536x1024', quality: 'low', outputFormat: 'webp' })
-  await image({ model: 'gpt-image-2', inputImages: [picture] })
-  await image({ model: 'gpt-image-2', inputImages: [picture, picture] })
+  await image({ model: 'gpt-image-2.6-flare', count: 2, size: '1536x1024', quality: 'low', outputFormat: 'webp' })
+  await image({ model: 'gpt-image-2.6-flare', inputImages: [picture] })
+  await image({ model: 'gpt-image-2.6-flare', inputImages: [picture, picture] })
   const [made, edited, combined] = standin.requests
   assert.equal(made.path, '/v1/images/generations')
-  assert.deepEqual(made.body, { model: 'gpt-image-2', prompt: 'A red fox', n: 2, size: '1536x1024', quality: 'low', output_format: 'webp' })
+  assert.deepEqual(made.body, { model: 'gpt-image-2.6-flare', prompt: 'A red fox', n: 2, size: '1536x1024', quality: 'low', output_format: 'webp' })
   assert.equal(edited.path, '/v1/images/edits')
   assert.match(edited.body, /name="image"; filename="fox\.png"/)
   assert.equal(combined.body.match(/name="image\[\]"/g).length, 2)
@@ -66,11 +66,19 @@ test('Seedream gets an exact size and no label in the corner', async () => {
   assert.equal(body.n, undefined)
 })
 
+test('Grok makes and changes pictures in its own words', async () => {
+  await image({ model: 'grok-imagine-image-2.0', aspectRatio: '16:9', resolution: '2K' })
+  await image({ model: 'grok-imagine-image-2.0', inputImages: [picture] })
+  const [made, edited] = standin.requests
+  assert.deepEqual(made.body, { model: 'grok-imagine-image-2.0', prompt: 'A red fox', response_format: 'b64_json', aspect_ratio: '16:9', resolution: '2k' })
+  assert.equal(edited.path, '/v1/images/edits')
+})
+
 test('every image model says what it takes', () => {
   const { models, capabilitiesByModel, defaultModel } = setUp(createImageProvider)
   assert.deepEqual(models, IMAGE_MODELS)
   assert.ok(models.includes(defaultModel))
-  for (const model of models) assert.equal(capabilitiesByModel[model].edit.maxInputImages, 5, model)
+  for (const model of models) assert.equal(capabilitiesByModel[model].edit.maxInputImages, model.startsWith('grok') ? 3 : 5, model)
 })
 
 test('a video is ordered once, awaited and handed over as file and address', async () => {
@@ -116,6 +124,13 @@ test('a video too large for OpenClaw keeps its address', async () => {
   const [{ url, buffer }] = (await video({ cfg: { ...cfg, agents: { defaults: { mediaMaxMb: 0.001 } } } })).videos
   assert.ok(url)
   assert.equal(buffer, undefined)
+})
+
+test('Grok videos get one field per kind of picture', () => {
+  const media = ['a', 'b'].map(url => ({ kind: 'image', role: 'reference_image', url }))
+  const model = 'grok-imagine-video-1.5'
+  assert.deepEqual(planVideo({ model, prompt: 'x', media, aspectRatio: '9:16' }), { model, prompt: 'x', resolution: '720p', duration: 5, reference_images: [{ url: 'a' }, { url: 'b' }], aspect_ratio: '9:16' })
+  assert.throws(() => planVideo({ model, prompt: 'x', media: [{ kind: 'image', role: 'last_frame', url: 'a' }] }), /no last frame/)
 })
 
 test('several pictures are references', () => {
