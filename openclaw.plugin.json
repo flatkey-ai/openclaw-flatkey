@@ -2,7 +2,7 @@
   "id": "flatkey",
   "name": "Flatkey",
   "description": "Images, video and text models with one API key from Flatkey, the AI infrastructure platform.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "categories": [
     "models"
   ],
@@ -36,6 +36,9 @@
       "appGuidedSecret": true,
       "choiceLabel": "Flatkey API key",
       "choiceHint": "Image, video and text models with one key",
+      "icon": "https://raw.githubusercontent.com/flatkey-ai/openclaw-flatkey/main/assets/icon.png",
+      "website": "https://console.flatkey.ai/keys?utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw",
+      "onboardingFeatured": true,
       "groupId": "flatkey",
       "groupLabel": "Flatkey",
       "groupHint": "Image, video and text models with one key",

@@ -27,6 +27,8 @@ Then add your key:
 
 3. Restart the gateway with `openclaw gateway restart`.
 
+In the OpenClaw app: open **Plugins**, search for Flatkey and install it. Then open **Settings**, **Models**, press **Connect** next to Flatkey and paste your key.
+
 You can also set `FLATKEY_API_KEY` for the gateway instead of step 2. On a new OpenClaw, `openclaw onboard --auth-choice flatkey-api-key` does the whole setup.
 
 ## Pictures
