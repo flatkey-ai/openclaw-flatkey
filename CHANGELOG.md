@@ -2,6 +2,7 @@
 
 ## 0.1.1 - 2026-12-31
 
+- Sign in with the browser: approve OpenClaw on flatkey.ai instead of pasting an API key. The key still works.
 - After the install, Flatkey stands on the first page of OpenClaw's provider list, in the app and in `openclaw onboard`, with its icon.
 - The README compares the prices of the text models with OpenRouter's.
 

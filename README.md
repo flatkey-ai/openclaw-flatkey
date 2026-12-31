@@ -16,20 +16,21 @@ openclaw plugins install clawhub:@flatkey-ai/openclaw-flatkey
 
 OpenClaw asks you to confirm what the plugin may do: provide text, image and video models.
 
-Then add your key:
+Then connect your Flatkey account, with the browser or with an API key.
 
-1. Create a key in the [Flatkey console](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw). An agent sends many requests on its own, so give it a separate key with its own credit limit.
-2. Run this and paste the key:
+**In the OpenClaw app:** open **Plugins**, search for Flatkey and install it. Then open **Settings**, **Models** and press **Connect** next to Flatkey. Choose **Sign in with Flatkey** and approve OpenClaw in your browser, or paste a key.
 
-   ```sh
-   openclaw models auth login --provider flatkey
-   ```
+**In the terminal:**
 
-3. Restart the gateway with `openclaw gateway restart`.
+```sh
+openclaw models auth login --provider flatkey --method device-code
+```
 
-In the OpenClaw app: open **Plugins**, search for Flatkey and install it. Then open **Settings**, **Models**, press **Connect** next to Flatkey and paste your key.
+Approve the code in your browser, then restart the gateway with `openclaw gateway restart`.
 
-You can also set `FLATKEY_API_KEY` for the gateway instead of step 2. On a new OpenClaw, `openclaw onboard --auth-choice flatkey-api-key` does the whole setup.
+The sign-in makes a new API key for OpenClaw. An agent sends many requests on its own, so open the [keys page](https://console.flatkey.ai/keys) afterwards and give that key a credit limit. It has none at first.
+
+To use a key you made yourself, create it in the [Flatkey console](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw) and write `--method api-key` in the command above. You can also set `FLATKEY_API_KEY` for the gateway. On a new OpenClaw, `openclaw onboard --auth-choice flatkey-sign-in` or `openclaw onboard --auth-choice flatkey-api-key` does the whole setup.
 
 ## Pictures
 
@@ -126,7 +127,7 @@ OpenClaw shows what text costs. It works that out from the prices of December 31
 
 | You see | What to do |
 | --- | --- |
-| `401` | The key is wrong or was deleted. Run `openclaw models auth login --provider flatkey` again. |
+| `401` | The key is wrong or was deleted. Sign in again or paste another key: `openclaw models auth login --provider flatkey`. |
 | `402` | Your balance is used up. Add credit in the [wallet](https://console.flatkey.ai/wallet). |
 | `403` and "quota" | The key reached its own limit. Raise it on the [keys page](https://console.flatkey.ai/keys). |
 | A video "is already ordered" | It takes longer than OpenClaw waits. Look for it under [Task Logs](https://console.flatkey.ai/usage-logs/task) before you order it again. |
@@ -134,6 +135,8 @@ OpenClaw shows what text costs. It works that out from the prices of December 31
 ## What the plugin sends
 
 Your prompts, the pictures and videos you attach, the tool definitions and results of a text request and your key go to `https://router.flatkey.ai`. Reference files for a video are uploaded there first and get a temporary address. Read the [privacy policy](https://flatkey.ai/privacy).
+
+The browser sign-in talks to `https://console.flatkey.ai`. It sends the name OpenClaw, the version of this plugin and a random ID, and nothing about your computer.
 
 The plugin has no dependencies, runs nothing while it is installed and reads no files.
 

@@ -31,6 +31,26 @@
   "providerAuthChoices": [
     {
       "provider": "flatkey",
+      "method": "device-code",
+      "choiceId": "flatkey-sign-in",
+      "appGuidedAuth": "device-code",
+      "credentialOnly": true,
+      "channelLogin": {},
+      "choiceLabel": "Sign in with Flatkey",
+      "choiceHint": "Approve OpenClaw in your browser",
+      "icon": "https://raw.githubusercontent.com/flatkey-ai/openclaw-flatkey/main/assets/icon.png",
+      "website": "https://flatkey.ai/?utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw",
+      "onboardingFeatured": true,
+      "groupId": "flatkey",
+      "groupLabel": "Flatkey",
+      "groupHint": "Image, video and text models. Browser sign-in or API key",
+      "onboardingScopes": [
+        "text-inference",
+        "image-generation"
+      ]
+    },
+    {
+      "provider": "flatkey",
       "method": "api-key",
       "choiceId": "flatkey-api-key",
       "appGuidedSecret": true,
@@ -41,7 +61,7 @@
       "onboardingFeatured": true,
       "groupId": "flatkey",
       "groupLabel": "Flatkey",
-      "groupHint": "Image, video and text models with one key",
+      "groupHint": "Image, video and text models. Browser sign-in or API key",
       "onboardingScopes": [
         "text-inference",
         "image-generation"

@@ -1,5 +1,7 @@
 import { definePluginEntry } from 'openclaw/plugin-sdk/plugin-entry'
 import {
+  ProviderAuthFailure,
+  buildApiKeyCredential,
   createProviderApiKeyAuthMethod,
   isProviderApiKeyConfiguredAsync,
   resolveProviderAuthProfileApiKey,
@@ -7,15 +9,20 @@ import {
 import { fetchWithSsrFGuard } from 'openclaw/plugin-sdk/ssrf-runtime'
 import { createClient } from './lib/client.js'
 import { createImageProvider } from './lib/images.js'
+import { signIn } from './lib/sign-in.js'
 import { createVideoProvider } from './lib/videos.js'
 import manifest from './openclaw.plugin.json' with { type: 'json' }
 
 const PROVIDER = manifest.id
 const ENV_VAR = manifest.setup.providers[0].envVars[0]
 const KEYS_PAGE = 'https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw'
-const [choice] = manifest.providerAuthChoices
+const choices = Object.fromEntries(manifest.providerAuthChoices.map(choice => [choice.method, choice]))
+const choice = choices['api-key']
+const browser = choices['device-code']
 // The manifest is the only list of chat models.
 const catalog = manifest.modelCatalog.providers[PROVIDER]
+
+const DEFAULT_MODEL = `${PROVIDER}/${catalog.models[0].id}`
 
 // Any other chat model of the account works by its ID. Its price and its limits are unknown here.
 const chatModel = id => catalog.models.find(model => model.id === id) ?? {
@@ -28,6 +35,9 @@ const chatModel = id => catalog.models.find(model => model.id === id) ?? {
   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
   compat: catalog.models.find(model => !model.reasoning).compat,
 }
+
+const wizard = ({ choiceId, choiceLabel, choiceHint, groupId, groupLabel, groupHint, onboardingFeatured }) =>
+  ({ choiceId, choiceLabel, choiceHint, groupId, groupLabel, groupHint, onboardingFeatured })
 
 export default definePluginEntry({
   id: PROVIDER,
@@ -59,15 +69,27 @@ export default definePluginEntry({
         promptMessage: 'Enter your Flatkey API key',
         noteTitle: 'Flatkey',
         noteMessage: `Create a key at ${KEYS_PAGE}\nAn agent sends many requests on its own, so give it a separate key with its own credit limit.`,
-        defaultModel: `${PROVIDER}/${catalog.models[0].id}`,
-        wizard: {
-          choiceId: choice.choiceId,
-          choiceLabel: choice.choiceLabel,
-          groupId: choice.groupId,
-          groupLabel: choice.groupLabel,
-          groupHint: choice.groupHint,
+        defaultModel: DEFAULT_MODEL,
+        wizard: wizard(choice),
+      }), {
+        id: browser.method,
+        label: browser.choiceLabel,
+        hint: browser.choiceHint,
+        kind: 'device_code',
+        starterModel: DEFAULT_MODEL,
+        wizard: wizard(browser),
+        async run(ctx) {
+          const key = await signIn(ctx, {
+            version: manifest.version,
+            guardedFetch: fetchWithSsrFGuard,
+            failure: reason => new ProviderAuthFailure(reason),
+          })
+          return {
+            profiles: [{ profileId: `${PROVIDER}:default`, credential: buildApiKeyCredential(PROVIDER, key) }],
+            ...(!ctx.credentialOnly && { defaultModel: DEFAULT_MODEL }),
+          }
         },
-      })],
+      }],
       catalog: {
         order: 'simple',
         run: async (context) => {
