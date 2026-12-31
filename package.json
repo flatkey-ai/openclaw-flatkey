@@ -1,0 +1,34 @@
+{
+  "name": "@flatkey-ai/openclaw-flatkey",
+  "version": "0.1.0",
+  "description": "Flatkey for OpenClaw: images, video and text models with one API key.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Flatkey",
+  "homepage": "https://flatkey.ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flatkey-ai/openclaw-flatkey.git"
+  },
+  "bugs": "https://github.com/flatkey-ai/openclaw-flatkey/issues",
+  "keywords": ["openclaw", "openclaw-plugin", "flatkey", "image-generation", "video-generation", "llm"],
+  "engines": { "node": ">=24.16.0" },
+  "files": ["index.js", "lib/", "openclaw.plugin.json", "assets/icon.png", "CHANGELOG.md"],
+  "scripts": {
+    "test": "node --test",
+    "check:models": "node scripts/check-models.js"
+  },
+  "peerDependencies": { "openclaw": ">=2026.12.24" },
+  "peerDependenciesMeta": { "openclaw": { "optional": true } },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "providers": ["flatkey"],
+    "compat": { "pluginApi": ">=2026.12.24", "minGatewayVersion": "2026.12.24" },
+    "build": { "openclawVersion": "2026.12.24" },
+    "install": {
+      "clawhubSpec": "clawhub:@flatkey-ai/openclaw-flatkey",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.24"
+    }
+  }
+}

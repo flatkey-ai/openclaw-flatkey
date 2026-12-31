@@ -1,0 +1,434 @@
+{
+  "id": "flatkey",
+  "name": "Flatkey",
+  "description": "Images, video and text models with one API key from Flatkey, the AI infrastructure platform.",
+  "version": "0.1.0",
+  "categories": [
+    "models"
+  ],
+  "homepage": "https://flatkey.ai/",
+  "privacyPolicyUrl": "https://flatkey.ai/privacy",
+  "termsOfServiceUrl": "https://flatkey.ai/terms",
+  "activation": {
+    "onStartup": false
+  },
+  "providers": [
+    "flatkey"
+  ],
+  "providerNames": {
+    "flatkey": "Flatkey"
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "flatkey",
+        "envVars": [
+          "FLATKEY_API_KEY"
+        ]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "flatkey",
+      "method": "api-key",
+      "choiceId": "flatkey-api-key",
+      "appGuidedSecret": true,
+      "choiceLabel": "Flatkey API key",
+      "choiceHint": "Image, video and text models with one key",
+      "groupId": "flatkey",
+      "groupLabel": "Flatkey",
+      "groupHint": "Image, video and text models with one key",
+      "onboardingScopes": [
+        "text-inference",
+        "image-generation"
+      ],
+      "optionKey": "flatkeyApiKey",
+      "cliFlag": "--flatkey-api-key",
+      "cliOption": "--flatkey-api-key <key>",
+      "cliDescription": "Flatkey API key"
+    }
+  ],
+  "contracts": {
+    "imageGenerationProviders": [
+      "flatkey"
+    ],
+    "videoGenerationProviders": [
+      "flatkey"
+    ]
+  },
+  "imageGenerationProviderMetadata": {
+    "flatkey": {
+      "authSignals": [
+        {
+          "provider": "flatkey"
+        }
+      ]
+    }
+  },
+  "videoGenerationProviderMetadata": {
+    "flatkey": {
+      "authSignals": [
+        {
+          "provider": "flatkey"
+        }
+      ]
+    }
+  },
+  "modelCatalog": {
+    "discovery": {
+      "flatkey": "static"
+    },
+    "providers": {
+      "flatkey": {
+        "baseUrl": "https://router.flatkey.ai/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-1-flash-1214",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.12,
+              "output": 0.48,
+              "cacheRead": 0.0024,
+              "cacheWrite": 0
+            },
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "max": "max"
+            },
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true,
+              "thinkingFormat": "deepseek",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "defaultThinkingLevel": "high",
+              "requiresReasoningContentOnAssistantMessages": true
+            }
+          },
+          {
+            "id": "deepseek-v4-flash",
+            "name": "DeepSeek V4 Flash",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.09,
+              "output": 0.36,
+              "cacheRead": 0.0018,
+              "cacheWrite": 0
+            },
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "max": "max"
+            },
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true,
+              "thinkingFormat": "deepseek",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "defaultThinkingLevel": "high",
+              "requiresReasoningContentOnAssistantMessages": true
+            }
+          },
+          {
+            "id": "deepseek-v4-pro",
+            "name": "DeepSeek V4 Pro",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.528,
+              "output": 1.584,
+              "cacheRead": 0.0176,
+              "cacheWrite": 0
+            },
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "max": "max"
+            },
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true,
+              "thinkingFormat": "deepseek",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "defaultThinkingLevel": "high",
+              "requiresReasoningContentOnAssistantMessages": true
+            }
+          },
+          {
+            "id": "glm-5.4",
+            "name": "GLM 5.4",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 32000,
+            "cost": {
+              "input": 1.12,
+              "output": 3.52,
+              "cacheRead": 0.208,
+              "cacheWrite": 0
+            },
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "max": "max"
+            },
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true,
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "thinkingRequired": true,
+              "defaultThinkingLevel": "high"
+            }
+          },
+          {
+            "id": "glm-5.3-flashx",
+            "name": "GLM 5.3 FlashX",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.296,
+              "output": 1,
+              "cacheRead": 0.06,
+              "cacheWrite": 0
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          },
+          {
+            "id": "kimi-k3.1-pro",
+            "name": "Kimi K3.1 Pro",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 32000,
+            "cost": {
+              "input": 2,
+              "output": 10,
+              "cacheRead": 0.2,
+              "cacheWrite": 2
+            },
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": null,
+              "high": "high",
+              "max": "max"
+            },
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true,
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "thinkingRequired": true,
+              "defaultThinkingLevel": "high",
+              "requiresReasoningContentOnAssistantMessages": true
+            }
+          },
+          {
+            "id": "qwen4-max",
+            "name": "Qwen4 Max",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 991808,
+            "maxTokens": 32000,
+            "cost": {
+              "input": 1.2,
+              "output": 3.6,
+              "cacheRead": 0.06,
+              "cacheWrite": 0
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          },
+          {
+            "id": "qwen3.8-flash",
+            "name": "Qwen3.8 Flash",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 991808,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.12,
+              "output": 0.376,
+              "cacheRead": 0.0128,
+              "cacheWrite": 0.16
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          },
+          {
+            "id": "MiniMax-M4",
+            "name": "MiniMax M4",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1000000,
+            "maxTokens": 64000,
+            "cost": {
+              "input": 0.64,
+              "output": 2.48,
+              "cacheRead": 0.04,
+              "cacheWrite": 0.64
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          },
+          {
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 32000,
+            "cost": {
+              "input": 1.2,
+              "output": 6,
+              "cacheRead": 0.06,
+              "cacheWrite": 0
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          },
+          {
+            "id": "gemini-4-neon",
+            "name": "Gemini 4 Neon",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 32000,
+            "cost": {
+              "input": 2.4,
+              "output": 12,
+              "cacheRead": 0.12,
+              "cacheWrite": 0
+            },
+            "reasoning": false,
+            "compat": {
+              "maxTokensField": "max_tokens",
+              "supportsStore": false,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsUsageInStreaming": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

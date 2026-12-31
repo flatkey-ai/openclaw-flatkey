@@ -1,0 +1,135 @@
+# Flatkey for OpenClaw
+
+[Flatkey](https://flatkey.ai) is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM).
+
+This plugin brings all three to [OpenClaw](https://openclaw.ai). Your agent can then make pictures and videos in the chat, and think with any of eleven text models.
+
+Flatkey makes this plugin and sells the API it connects to. OpenClaw is made by others, and they have nothing to do with this plugin.
+
+## Install
+
+You need OpenClaw 2026.12.24 or newer.
+
+```sh
+openclaw plugins install clawhub:@flatkey-ai/openclaw-flatkey
+```
+
+OpenClaw asks you to confirm what the plugin may do: provide text, image and video models.
+
+Then add your key:
+
+1. Create a key in the [Flatkey console](https://console.flatkey.ai/sign-up?redirect=/keys&utm_source=openclaw&utm_medium=plugin&utm_campaign=own_openclaw). An agent sends many requests on its own, so give it a separate key with its own credit limit.
+2. Run this and paste the key:
+
+   ```sh
+   openclaw models auth login --provider flatkey
+   ```
+
+3. Restart the gateway with `openclaw gateway restart`.
+
+You can also set `FLATKEY_API_KEY` for the gateway instead of step 2. On a new OpenClaw, `openclaw onboard --auth-choice flatkey-api-key` does the whole setup.
+
+## Pictures
+
+Make Flatkey the image provider:
+
+```sh
+openclaw config set agents.defaults.mediaModels.image.primary "flatkey/gemini-nano-banana-3"
+```
+
+Then ask your agent for a picture, or for a change to one you attach.
+
+| Model | Shapes | Sizes |
+| --- | --- | --- |
+| `gemini-nano-banana-3` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 | 1K, 2K, 4K |
+| `gpt-image-2.6-flare` | 1:1, 3:2, 2:3 | |
+| `gpt-image-2` | 1:1, 3:2, 2:3 | |
+| `seedream-5-0-pro` | 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16 | 1K, 2K |
+
+Each takes up to 5 reference pictures. GPT Image also takes a quality (`low`, `medium`, `high`), a file format and up to 4 pictures at once.
+
+## Videos
+
+```sh
+openclaw config set agents.defaults.mediaModels.video.primary "flatkey/seedance-2.0-mini"
+```
+
+| Model | Resolutions | Seconds | Reference pictures | Reference videos |
+| --- | --- | --- | ---: | ---: |
+| `seedance-2.5` | 480p, 720p, 1080p | 4 to 30 | 30 | 10 |
+| `seedance-2.0` | 480p, 720p, 1080p, 4k | 4 to 15 | 9 | 3 |
+| `seedance-2.0-mini` | 480p, 720p | 4 to 15 | 9 | 3 |
+| `kling-4.0` | 720p, 1080p | 3 to 30 | 0 | 0 |
+| `kling-4.5-preview` | 480p, 1080p | 3 to 45 | 0 | 0 |
+| `wan3.0-video` | 480p, 720p, 1080p | 2 to 30 | 10 | 5 |
+| `happywan` | 480p, 720p, 1080p | 2 to 45 | 50 | 10 |
+| `MiniMax-H3` | 768P, 2K | 4 to 15 | 9 | 3 |
+
+OpenClaw itself sends at most 9 pictures or 4 videos with one request. All models also start from a picture: a single picture becomes the first frame. Kling chooses its own shape and sound.
+
+Without other wishes you get 5 seconds. Videos are paid by the second, and a higher resolution costs more.
+
+## Text
+
+```sh
+openclaw models set flatkey/deepseek-v4-1-flash-1214
+```
+
+| Model | Context in tokens | Reads pictures | Thinking levels |
+| --- | ---: | :---: | --- |
+| `deepseek-v4-1-flash-1214` | 1,000,000 | yes | off, low, high, max |
+| `deepseek-v4-flash` | 1,048,576 | no | off, low, high, max |
+| `deepseek-v4-pro` | 1,048,576 | no | off, low, high, max |
+| `glm-5.4` | 1,000,000 | yes | low, high, max |
+| `glm-5.3-flashx` | 1,000,000 | yes | |
+| `kimi-k3.1-pro` | 1,048,576 | yes | low, high, max |
+| `qwen4-max` | 991,808 | yes | |
+| `qwen3.8-flash` | 991,808 | yes | |
+| `MiniMax-M4` | 1,000,000 | yes | |
+| `gemini-4-hydrogen` | 1,048,576 | yes | |
+| `gemini-4-neon` | 1,048,576 | yes | |
+
+For the models without levels, the model uses its own setting. Any other chat model from [flatkey.ai/models](https://flatkey.ai/models) works too: write `flatkey/` and its ID. OpenClaw then assumes 128,000 tokens of context and can't show its costs.
+
+## Costs
+
+You pay for what you use, there is no monthly plan to buy. The prices are on [flatkey.ai/pricing](https://flatkey.ai/pricing).
+
+OpenClaw shows what text costs. It works that out from the prices of December 31, 2026 in this plugin, so take it as an estimate: the three DeepSeek models cost double from Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except on public holidays in China. What you really paid is under [Usage Logs](https://console.flatkey.ai/usage-logs/common) in the Flatkey console.
+
+## If something fails
+
+| You see | What to do |
+| --- | --- |
+| `401` | The key is wrong or was deleted. Run `openclaw models auth login --provider flatkey` again. |
+| `402` | Your balance is used up. Add credit in the [wallet](https://console.flatkey.ai/wallet). |
+| `403` and "quota" | The key reached its own limit. Raise it on the [keys page](https://console.flatkey.ai/keys). |
+| A video "is already ordered" | It takes longer than OpenClaw waits. Look for it under [Task Logs](https://console.flatkey.ai/usage-logs/task) before you order it again. |
+
+## What the plugin sends
+
+Your prompts, the pictures and videos you attach, the tool definitions and results of a text request and your key go to `https://router.flatkey.ai`. Reference files for a video are uploaded there first and get a temporary address. Read the [privacy policy](https://flatkey.ai/privacy).
+
+The plugin has no dependencies, runs nothing while it is installed and reads no files.
+
+## Update or remove
+
+```sh
+openclaw plugins update flatkey
+openclaw plugins uninstall flatkey
+```
+
+## Help
+
+Write to support@flatkey.ai or [open an issue](https://github.com/flatkey-ai/openclaw-flatkey/issues).
+
+## For contributors
+
+```sh
+npm test
+npm run check:models
+```
+
+`npm test` runs against a local stand-in for the API. `npm run check:models` compares the models and prices with Flatkey's public price list. Neither needs a key.
+
+MIT license
